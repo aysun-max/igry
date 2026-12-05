@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Игры</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #eef4ff; color: #1a202c; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #ffffff; border-bottom: 1px solid #dce6f7; }
+  .title { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #1a202c; }
+  .coins { background: #fff8db; border: 1px solid #ffe066; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #b7791f; font-size: 15px; }
+  .content { flex: 1; padding: 14px 16px; overflow-y: auto; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Рейтинг игр */
+  .rating-box { background: #ffffff; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #dce6f7; }
+  .rating-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rating-title { font-size: 13px; font-weight: 800; color: #2b6cb0; }
+  .rating-tabs { display: flex; gap: 4px; }
+  .r-tab { background: #edf2f7; border: none; padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #4a5568; cursor: pointer; }
+  .r-tab.active { background: #3182ce; color: #ffffff; }
+  .rating-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 13px; border-bottom: 1px solid #f7fafc; }
+  .rating-row:last-child { border-bottom: none; }
+  .rating-row.me { font-weight: 800; color: #2b6cb0; background: #ebf8ff; padding: 5px 8px; border-radius: 8px; }
+
+  /* Друзья */
+  .friends-box { background: #ffffff; border-radius: 16px; padding: 10px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .friends-empty { font-size: 13px; color: #718096; font-weight: 600; }
+  .friends-list-top { display: flex; gap: 12px; overflow-x: auto; align-items: center; }
+  .friend-chip { display: flex; flex-direction: column; align-items: center; }
+  .friend-ava { width: 42px; height: 42px; border-radius: 50%; background: #ebf4ff; border: 2px solid #63b3ed; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .friend-name { font-size: 11px; font-weight: 600; color: #2d3748; margin-top: 2px; }
+
+  /* Сетка игр */
+  .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .game-tile { display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center; }
+  .game-icon { width: 88px; height: 88px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 4px 10px rgba(49, 130, 206, 0.15); border: 2px solid #ffffff; }
+  .icon-ttt { background: linear-gradient(135deg, #a3bffa, #ebf4ff); }
+  .icon-c4 { background: linear-gradient(135deg, #fbd38d, #fffaf0); }
+  .icon-sb { background: linear-gradient(135deg, #81e6d9, #e6fffa); }
+  .game-label { font-size: 13px; font-weight: 700; color: #1a202c; margin-top: 6px; line-height: 1.2; }
+  .game-sub { font-size: 11px; color: #718096; margin-top: 2px; }
+
+  /* Карточки и кнопки */
+  .card { background: #ffffff; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); gap: 10px; }
+  .order-card { background: #fffbeb; border: 2px solid #f6e05e; }
+  .btn { background: #3182ce; color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+  .btn-gold { background: #ecc94b; color: #744210; border: none; padding: 7px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; }
+  .btn-small { background: #3182ce; color: #fff; border: none; padding: 7px 12px; border-radius: 10px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .btn-gray { background: #e2e8f0; color: #2d3748; border: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+  input[type="text"] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e0; background: #ffffff; color: #1a202c; margin-bottom: 12px; font-size: 14px; }
+
+  /* Окно создания сообщества */
+  .comm-creator { background: #ffffff; border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 2px solid #90cdf4; display: none; }
+  .ava-picker { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
+  .ava-opt { width: 42px; height: 42px; border-radius: 12px; background: #edf2f7; border: 2px solid transparent; font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .ava-opt.selected { border-color: #3182ce; background: #ebf8ff; }
+  .friend-check { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
+
+  /* Нижнее меню */
+  .nav { display: flex; justify-content: space-around; background: #ffffff; padding: 10px 0; border-top: 1px solid #dce6f7; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #718096; cursor: pointer; background: none; border: none; font-weight: 600; position: relative; }
+  .nav-item.active { color: #3182ce; }
+  .nav-icon { font-size: 22px; margin-bottom: 3px; }
+  .badge { position: absolute; top: -2px; right: 8px; background: #e53e3e; color: #fff; font-size: 10px; font-weight: bold; padding: 1px 5px; border-radius: 10px; display: none; }
+
+  /* Поля игр */
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 86px); gap: 8px; justify-content: center; margin: 20px 0; }
+  .ttt-cell { width: 86px; height: 86px; background: #ffffff; border: 2px solid #cbd5e0; border-radius: 16px; font-size: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .c4-grid { display: grid; grid-template-columns: repeat(7, 42px); gap: 5px; justify-content: center; margin: 15px 0; background: #3182ce; padding: 10px; border-radius: 16px; }
+  .c4-cell { width: 42px; height: 42px; background: #eef4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
+  .sb-grid { display: grid; grid-template-columns: repeat(6, 46px); gap: 5px; justify-content: center; margin: 15px 0; }
+  .sb-cell { width: 46px; height: 46px; background: #ffffff; border: 2px solid #90cdf4; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; }
+
+  /* Профиль и скины */
+  .avatar-stage { background: linear-gradient(180deg, #dbeafe 0%, #ffffff 100%); border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-around; border: 2px solid #bfdbfe; }
+  .char-preview { position: relative; width: 110px; height: 145px; display: flex; flex-direction: column; align-items: center; }
+  .char-acc { position: absolute; top: -6px; font-size: 22px; z-index: 4; }
+  .char-hair { width: 58px; height: 32px; border-radius: 28px 28px 10px 10px; margin-bottom: -14px; z-index: 2; }
+  .char-head { width: 52px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; z-index: 3; border: 2px solid rgba(0,0,0,0.08); }
+  .char-eye { width: 8px; height: 8px; border-radius: 50%; }
+  .char-glasses { position: absolute; font-size: 26px; top: 10px; }
+  .char-top { width: 64px; height: 42px; border-radius: 14px 14px 4px 4px; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; font-weight: bold; }
+  .char-bottom { width: 58px; height: 32px; border-radius: 2px 2px 10px 10px; }
+  .char-shoes { display: flex; gap: 8px; margin-top: 2px; }
+  .shoe { width: 24px; height: 11px; border-radius: 6px; }
+  .pet-spot { display: flex; flex-direction: column; align-items: center; background: #ffffff; padding: 10px 14px; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .slime-pet { width: 46px; height: 38px; background: radial-gradient(circle at 30% 30%, #86efac, #22c55e); border-radius: 50% 50% 40% 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #16a34a; font-size: 11px; font-weight: bold; color: #052e16; }
+
+  .wardrobe-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .w-tab { flex: 1; padding: 10px 6px; border-radius: 12px; border: none; background: #ffffff; color: #4a5568; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .w-tab.active { background: #3182ce; color: #ffffff; }
+  .section-title { font-size: 13px; font-weight: 700; color: #2d3748; margin: 10px 0 6px; }
+  .items-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .item-btn { min-width: 78px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .item-btn.selected { border-color: #3182ce; background: #ebf8ff; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 4px; border: 2px solid #cbd5e0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title" id="screen-title">ИГРЫ</div>
+  <div class="coins">🪙 <span id="balance">10</span></div>
+</div>
+
+<div class="content">
+  <!-- ВКЛАДКА ИГРЫ -->
+  <div id="tab-games" class="screen active">
+    <div id="games-menu">
+      <div class="rating-box">
+        <div class="rating-header">
+          <div class="rating-title">🏆 Рейтинг по победам</div>
