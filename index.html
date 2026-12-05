@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Игры</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #eef4ff; color: #1a202c; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #ffffff; border-bottom: 1px solid #dce6f7; }
+  .title { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #1a202c; }
+  .coins { background: #fff8db; border: 1px solid #ffe066; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #b7791f; font-size: 15px; }
+  .content { flex: 1; padding: 16px; overflow-y: auto; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  
+  /* Друзья сверху */
+  .online-text { font-size: 13px; color: #4a5568; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .dot-green { width: 8px; height: 8px; background: #38a169; border-radius: 50%; display: inline-block; }
+  .friends-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 14px; }
+  .friend-item { display: flex; flex-direction: column; align-items: center; min-width: 62px; }
+  .friend-ava { width: 56px; height: 56px; border-radius: 50%; background: #ffffff; border: 3px solid #63b3ed; display: flex; align-items: center; justify-content: center; font-size: 28px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .friend-ava::after { content: ''; width: 12px; height: 12px; background: #38a169; border: 2px solid #fff; border-radius: 50%; position: absolute; bottom: 0; right: 0; }
+  .friend-name { font-size: 12px; font-weight: 600; color: #2d3748; margin-top: 5px; }
+
+  /* Сетка игр с аватарками */
+  .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .game-tile { display: flex; flex-direction: column; align-items: center; cursor: pointer; text-align: center; }
+  .game-icon { width: 88px; height: 88px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 4px 10px rgba(49, 130, 206, 0.15); border: 2px solid #ffffff; transition: transform 0.1s; }
+  .game-tile:active .game-icon { transform: scale(0.95); }
+  .icon-ttt { background: linear-gradient(135deg, #a3bffa, #ebf4ff); }
+  .icon-c4 { background: linear-gradient(135deg, #fbd38d, #fffaf0); }
+  .icon-sb { background: linear-gradient(135deg, #81e6d9, #e6fffa); }
+  .game-label { font-size: 13px; font-weight: 700; color: #1a202c; margin-top: 6px; line-height: 1.2; }
+  .game-sub { font-size: 11px; color: #718096; margin-top: 2px; }
+
+  /* Карточки и кнопки */
+  .card { background: #ffffff; border-radius: 16px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .btn { background: #3182ce; color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+  .btn-gray { background: #e2e8f0; color: #2d3748; border: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+  input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e0; background: #ffffff; color: #1a202c; margin-bottom: 12px; font-size: 14px; }
+
+  /* Нижнее меню */
+  .nav { display: flex; justify-content: space-around; background: #ffffff; padding: 10px 0; border-top: 1px solid #dce6f7; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #718096; cursor: pointer; background: none; border: none; font-weight: 600; }
+  .nav-item.active { color: #3182ce; }
+  .nav-icon { font-size: 22px; margin-bottom: 3px; }
+
+  /* Поля самих игр */
+  .ttt-grid { display: grid; grid-template-columns: repeat(3, 86px); gap: 8px; justify-content: center; margin: 20px 0; }
+  .ttt-cell { width: 86px; height: 86px; background: #ffffff; border: 2px solid #cbd5e0; border-radius: 16px; font-size: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+  .c4-grid { display: grid; grid-template-columns: repeat(7, 42px); gap: 5px; justify-content: center; margin: 15px 0; background: #3182ce; padding: 10px; border-radius: 16px; }
+  .c4-cell { width: 42px; height: 42px; background: #eef4ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
+  .sb-grid { display: grid; grid-template-columns: repeat(6, 46px); gap: 5px; justify-content: center; margin: 15px 0; }
+  .sb-cell { width: 46px; height: 46px; background: #ffffff; border: 2px solid #90cdf4; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title" id="screen-title">ИГРЫ</div>
+  <div class="coins">🪙 <span id="balance">10</span></div>
+</div>
+
+<div class="content">
+  <!-- ВКЛАДКА ИГРЫ -->
+  <div id="tab-games" class="screen active">
+    <div id="games-menu">
+      <div class="online-text"><span class="dot-green"></span> Друзья онлайн</div>
+      <div class="friends-row">
+        <div class="friend-item"><div class="friend-ava">👧</div><div class="friend-name">Алина</div></div>
+        <div class="friend-item"><div class="friend-ava">👦</div><div class="friend-name">Максим</div></div>
+        <div class="friend-item"><div class="friend-ava">👩</div><div class="friend-name">Даша</div></div>
+        <div class="friend-item"><div class="friend-ava">🧑</div><div class="friend-name">Саша</div></div>
+        <div class="friend-item"><div class="friend-ava">👱‍♀️</div><div class="friend-name">Кира</div></div>
+      </div>
+
+      <div class="games-grid">
+        <div class="game-tile" id="btn-ttt">
+          <div class="game-icon icon-ttt">❌⭕</div>
+          <div class="game-label">Крестики-нолики</div>
+          <div class="game-sub">+2 🪙</div>
+        </div>
+        <div class="game-tile" id="btn-c4">
+          <div class="game-icon icon-c4">🔴🟡</div>
+          <div class="game-label">Четыре в ряд</div>
+          <div class="game-sub">+5 🪙 / +3 🪙</div>
+        </div>
+        <div class="game-tile" id="btn-sb">
+          <div class="game-icon icon-sb">🚢💥</div>
+          <div class="game-label">Морской бой</div>
+          <div class="game-sub">6 кораблей</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-ttt" style="display:none; text-align:center;">
+      <button class="btn-gray" id="back-ttt" style="float:left">← Назад</button>
+      <h3>Крестики-нолики</h3>
+      <div class="ttt-grid" id="ttt-board"></div>
+      <button class="btn" id="new-ttt">Новая игра</button>
+    </div>
+
+    <div id="game-c4" style="display:none; text-align:center;">
+      <button class="btn-gray" id="back-c4" style="float:left">← Назад</button>
+      <h3>Четыре в ряд</h3>
+      <div class="c4-grid" id="c4-board"></div>
+      <button class="btn" id="new-c4">Новая игра</button>
+    </div>
+
+    <div id="game-sb" style="display:none; text-align:center;">
+      <button class="btn-gray" id="back-sb" style="float:left">← Назад</button>
+      <h3>Морской бой (осталось: <span id="sb-left">6</span>)</h3>
+      <p style="font-size:12px; color:#718096; margin-top:4px;">Корабли: один (3 кл.), два (2 кл.), три (1 кл.)</p>
+      <div class="sb-grid" id="sb-board"></div>
+      <button class="btn" id="new-sb">Новая игра</button>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА ЧАТЫ -->
+  <div id="tab-chats" class="screen">
+    <input type="text" id="friend-search" placeholder="🔍 Найти друга по имени...">
+    <div id="friends-list"></div>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <button class="btn" style="flex:1" id="btn-group">+ Создать группу</button>
+      <button class="btn" style="flex:1" id="btn-comm">+ Сообщество</button>
+    </div>
+    <div id="chats-list">
+      <div class="card"><div>💬 <b>Общий чат</b><br><small style="color:#718096">Привет всем игрокам!</small></div></div>
+    </div>
+    <div class="card"><div>🛠️ <b>Заказать свою игру</b><br><small style="color:#718096">Цена: 500 🪙</small></div><button class="btn" id="btn-idea">Заказать</button></div>
+  </div>
+
+  <!-- ВКЛАДКА ПРОФИЛЬ -->
+  <div id="tab-profile" class="screen">
+    <div class="card">
+      <div>👤 <b id="player-name">Игрок</b><br><small style="color:#718096">Побед: <span id="wins-count">0</span> • Бонус 10 🪙 получен</small></div>
+      <button class="btn" id="btn-name">Изменить имя</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-item active" data-tab="games" data-title="ИГРЫ"><span class="nav-icon">🎮</span>Игры</button>
+  <button class="nav-item" data-tab="chats" data-title="ЧАТЫ"><span class="nav-icon">💬</span>Чаты</button>
+  <button class="nav-item" data-tab="profile" data-title="ПРОФИЛЬ"><span class="nav-icon">👤</span>Профиль</button>
+</div>
+
+<script>
+  let coins = 10;
+  let bigWins = 0;
+  const users = ['Алина', 'Максим', 'Саша', 'Даша', 'Артём', 'Кира'];
+
+  function addCoins(amount) {
+    coins += amount;
+    document.getElementById('balance').innerText = coins;
+  }
+
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      document.getElementById('screen-title').innerText = btn.dataset.title;
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      backToMenu();
+    };
+  });
+
