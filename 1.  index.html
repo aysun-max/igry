@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Игры</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#eef4ff;color:#1a202c;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #dce6f7}
+.cn{background:#fff8db;border:1px solid #ffe066;padding:4px 12px;border-radius:16px;font-weight:700;color:#b7791f}
+.ct{flex:1;padding:12px;overflow-y:auto}
+.sc{display:none}.sc.ac{display:block}
+.bx{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 5px #0001}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rt{background:#edf2f7;border:none;padding:4px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.rt.ac{background:#3182ce;color:#fff}
+.rr{display:flex;justify-content:space-between;padding:4px;font-size:13px;background:#ebf8ff;color:#2b6cb0;font-weight:700;border-radius:6px}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.gi{width:80px;height:80px;margin:0 auto;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px;border:2px solid #fff}
+.bt{background:#3182ce;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:700}
+.bg{background:#ecc94b;color:#744210;border:none;padding:7px 10px;border-radius:10px;font-weight:700}
+.bs{background:#e2e8f0;color:#2d3748;border:none;padding:7px 10px;border-radius:10px;font-weight:600}
+input[type=text]{width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e0;margin-bottom:8px}
+.nv{display:flex;justify-content:space-around;background:#fff;padding:8px 0;border-top:1px solid #dce6f7}
+.ni{background:none;border:none;color:#718096;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center}
+.ni.ac{color:#3182ce}
+.g3{display:grid;grid-template-columns:repeat(3,80px);gap:6px;justify-content:center;margin:14px 0}
+.c3{width:80px;height:80px;background:#fff;border:2px solid #cbd5e0;border-radius:12px;font-size:34px;display:flex;align-items:center;justify-content:center}
+.g4{display:grid;grid-template-columns:repeat(7,38px);gap:4px;justify-content:center;margin:12px 0;background:#3182ce;padding:6px;border-radius:12px}
+.c4{width:38px;height:38px;background:#eef4ff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.g6{display:grid;grid-template-columns:repeat(6,42px);gap:4px;justify-content:center;margin:12px 0}
+.c6{width:42px;height:42px;background:#fff;border:2px solid #90cdf4;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.av{background:linear-gradient(#dbeafe,#fff);border-radius:14px;padding:10px;margin-bottom:10px;display:flex;justify-content:space-around;align-items:center}
+.ch{position:relative;width:80px;height:120px;display:flex;flex-direction:column;align-items:center}
+.hr{width:50px;height:28px;border-radius:24px 24px 8px 8px;margin-bottom:-10px;z-index:2}
+.hd2{width:44px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:7px;position:relative;z-index:3}
+.ey{width:6px;height:6px;border-radius:50%}
+.tp{width:54px;height:34px;border-radius:10px 10px 4px 4px;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff}
+.bm{width:48px;height:26px;border-radius:2px 2px 8px 8px}
+.sh{display:flex;gap:5px;margin-top:2px}.so{width:20px;height:9px;border-radius:4px}
+.rw{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.ib{min-width:70px;background:#fff;border:2px solid #e2e8f0;border-radius:10px;padding:6px;text-align:center;font-size:11px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="hd"><b id="ttl" style="font-size:19px">ИГРЫ</b><div class="cn">🪙 <span id="bal">10</span></div></div>
+<div class="ct">
+  <div id="t-games" class="sc ac">
+    <div id="gm">
+      <div class="bx">
+        <div class="fl" style="margin-bottom:6px"><b style="font-size:13px;color:#2b6cb0">🏆 Рейтинг побед</b>
+          <div><button class="rt ac" onclick="sr('ttt',this)">❌⭕</button> <button class="rt" onclick="sr('c4',this)">🔴🟡</button> <button class="rt" onclick="sr('sb',this)">🚢💥</button></div>
+        </div>
+        <div id="rl"></div>
+      </div>
+      <div class="bx fl" id="tf"><span style="font-size:13px;color:#718096">👥 Друзей пока нет</span><button class="bt" style="padding:5px 10px;font-size:12px" onclick="st('chats','ЧАТЫ')">+ Найти</button></div>
+      <div class="gg">
+        <div onclick="og('ttt')"><div class="gi" style="background:#dbeafe">❌⭕</div><b style="font-size:12px">Крестики-нолики</b><div style="font-size:11px;color:#718096">+2 🪙</div></div>
+        <div onclick="og('c4')"><div class="gi" style="background:#fefcbf">🔴🟡</div><b style="font-size:12px">Четыре в ряд</b><div style="font-size:11px;color:#718096">+5 / +3 🪙</div></div>
+        <div onclick="og('sb')"><div class="gi" style="background:#e6fffa">🚢💥</div><b style="font-size:12px">Морской бой</b><div style="font-size:11px;color:#718096">6 кораблей</div></div>
+      </div>
+    </div>
+    <div id="g-ttt" style="display:none;text-align:center"><button class="bs" style="float:left" onclick="bm()">← Назад</button><h3>Крестики-нолики</h3><div class="g3" id="b-ttt"></div><button class="bt" onclick="it()">Новая игра</button></div>
+    <div id="g-c4" style="display:none;text-align:center"><button class="bs" style="float:left" onclick="bm()">← Назад</button><h3>Четыре в ряд</h3><div class="g4" id="b-c4"></div><button class="bt" onclick="ic()">Новая игра</button></div>
+    <div id="g-sb" style="display:none;text-align:center"><button class="bs" style="float:left" onclick="bm()">← Назад</button><h3>Морской бой (<span id="sl">6</span>)</h3><div class="g6" id="b-sb"></div><button class="bt" onclick="is()">Новая игра</button></div>
+  </div>
+  <div id="t-chats" class="sc">
+    <input type="text" id="fs" placeholder="🔍 Найти игрока по имени..." oninput="sf()">
+    <div id="fr"></div>
+    <div style="display:flex;gap:6px;margin-bottom:10px"><button class="bt" style="flex:1" onclick="cg()">+ Группа</button><button class="bt" style="flex:1" onclick="oc()">+ Сообщество</button></div>
+    <div id="cc" class="bx" style="display:none;border:2px solid #90cdf4">
+      <b>✨ Новое сообщество</b>
+      <div class="rw" style="margin-top:6px"><button class="bs" onclick="ca='⭐'">⭐</button><button class="bs" onclick="ca='❤️'">❤️</button><button class="bs" onclick="ca='💖'">💖</button><button class="bs" onclick="ca='🎮'">🎮</button><button class="bs" onclick="ca='👑'">👑</button></div>
+      <input type="text" id="cnm" placeholder="Название сообщества..."><div id="cfl" style="margin-bottom:8px"></div>
+      <button class="bt" onclick="fc()">Создать</button> <button class="bs" onclick="document.getElementById('cc').style.display='none'">Отмена</button>
+    </div>
+    <div id="on"></div><div id="cl"><div class="bx"><b>💬 Общий чат</b><div style="font-size:12px;color:#718096">Привет всем игрокам!</div></div></div>
+    <div class="bx fl"><div><b>🛠️ Заказать свою игру</b><div style="font-size:12px;color:#718096">Цена: 500 🪙</div></div><button class="bt" onclick="bi()">Заказать</button></div>
+  </div>
+  <div id="t-profile" class="sc">
+    <div class="bx fl"><div><b id="pn">Игрок MAX</b><div style="font-size:12px;color:#718096">Побед: <span id="wc">0</span></div></div><div><button class="bt" style="padding:5px 9px;font-size:12px" id="nb" onclick="sn()">Имя MAX</button> <button class="bg" id="ab" onclick="aa()">👑 Админ</button></div></div>
+    <div class="av">
+      <div class="ch"><div id="pa" style="position:absolute;top:-6px;font-size:18px;z-index:4"></div><div class="hr" id="ph" style="background:#4a2c18"></div><div class="hd2" id="phd" style="background:#ffe0bd"><div class="ey" id="pe1" style="background:#2b6cb0"></div><div class="ey" id="pe2" style="background:#2b6cb0"></div><div id="pgl" style="position:absolute;font-size:22px;top:6px"></div></div><div class="tp" id="pt" style="background:#3182ce">👕</div><div class="bm" id="pb" style="background:#2d3748"></div><div class="sh"><div class="so" id="ps1" style="background:#e53e3e"></div><div class="so" id="ps2" style="background:#e53e3e"></div></div></div>
+      <div id="pp" style="text-align:center;background:#fff;padding:10px;border-radius:12px"><div style="font-size:32px">🐱</div><b style="font-size:12px">Кошка</b></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px"><button class="bt" style="flex:1;padding:7px" onclick="sw('lk')">✨ Внешность</button><button class="bs" style="flex:1;padding:7px" onclick="sw('cl')">👕 Одежда</button><button class="bs" style="flex:1;padding:7px" onclick="sw('pt')">🐾 Питомцы</button></div>
+    <div id="w-lk">
+      <div class="rw"><div class="ib" onclick="sg('g')">👧 Девушка<br>0 🪙</div><div class="ib" onclick="sg('b')">👦 Парень<br>0 🪙</div><div class="ib" onclick="sk('#fff0db')">Светлая<br>кожа</div><div class="ib" onclick="sk('#e0ac69')">Смуглая<br>кожа</div><div class="ib" onclick="sk('#8d5524')">Тёмная<br>кожа</div></div>
+      <div class="rw"><div class="ib" onclick="se('#2b6cb0')">Голубые<br>глаза</div><div class="ib" onclick="se('#2f855a')">Зелёные<br>глаза</div><div class="ib" onclick="se('#5a3821')">Карие<br>глаза</div><div class="ib" onclick="eq('hr','20px',0)">✂️ Короткая<br>0 🪙</div><div class="ib" onclick="eq('hr','38px',0)">💇‍♀️ Длинная<br>0 🪙</div><div class="ib" onclick="eq('hr','34px',5)">🎀 Хвостики<br>5 🪙</div></div>
